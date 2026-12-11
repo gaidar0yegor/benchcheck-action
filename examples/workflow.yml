@@ -1,0 +1,12 @@
+# Copy into .github/workflows/benchcheck.yml in your repo
+name: benchcheck
+on: [pull_request]
+jobs:
+  benchcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gaidar0yegor/benchcheck-action@v1
+        with:
+          path: benchmarks/
+          fail-on: error   # error | warning | never

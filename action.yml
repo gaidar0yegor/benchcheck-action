@@ -1,0 +1,24 @@
+name: benchcheck
+description: Flag benchmark scripts missing honesty basics — warmup, A/A control, correctness, CUDA sync, variance, problem size.
+author: Yegor Gaidar
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  path:
+    description: File or directory to scan for Python benchmarks
+    required: false
+    default: "."
+  fail-on:
+    description: "Severity that fails the job: error, warning, or never"
+    required: false
+    default: "error"
+runs:
+  using: composite
+  steps:
+    - name: Run benchcheck
+      shell: bash
+      run: |
+        python3 -m benchcheck "${{ inputs.path }}" --fail-on "${{ inputs.fail-on }}"
+      env:
+        PYTHONPATH: ${{ github.action_path }}
